@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="pbts-loading">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>来自海边的企鹅 · 2008—2018 | 企鹅企企</title>
+	<meta name="description" content="2008—2018，A Decade by the Sea。谨以此页，纪念那十年平凡、漫长，且再也回不去的盛夏。" />
+	<meta name="theme-color" content="#193951" />
+	<link rel="shortcut icon" href="img/logo.ico">
+	<link rel="apple-touch-icon" href="img/logo.webp" />
+
+	<link rel="stylesheet" href="css/site-fonts.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<link rel="preload" as="image" href="img/Penguin-by-the-sea.webp" />
+	<link rel="preload" as="fetch" href="img/来自海边的企鹅.svg?v=navy" crossorigin>
+
+	<script defer src="js/vue.global.js"></script>
+	<script defer src="js/tailwindcss.3.4.17.js"></script>
+	<script defer src="js/gsap/gsap.min.js"></script>
+	<script defer src="js/gsap/ScrollTrigger.min.js"></script>
+	<script defer src="js/sea-hero.js?v=20261205-glass-pointer"></script>
+
+	<link rel="stylesheet" href="css/style.css" />
+	<script defer src="js/app.js"></script>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', () => {
+			if (window.tailwind) {
+				tailwind.config = {
+					darkMode: 'class',
+					theme: {
+						extend: {
+							fontFamily: {
+								sans: ['Inter', 'Noto Sans SC', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+							},
+						},
+					},
+				};
+			}
+		});
+	</script>
+
+	<!-- WEB STATISTICS START -->
+	<script async charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js" onload="LA.init({id: 'Jl5bi3TeBeipiIT3', ck: 'Jl5bi3TeBeipiIT3', autoTrack: true, hashMode: true, screenRecord: true})"></script>
+	<script>window.si = window.si || function() { (window.siq = window.siq || []).push(arguments); };</script>
+	<script async src="/_vercel/speed-insights/script.js"></script>
+	<script>window.va = window.va || function() { (window.vaq = window.vaq || []).push(arguments); };</script>
+	<script async src="/_vercel/insights/script.js"></script>
+	<script async src="https://cloud.umami.is/script.js" data-website-id="4a88df4c-7ce6-45ab-b09a-73bdf129617c"></script>
+	<!-- WEB STATISTICS END -->
+</head>
+<body class="bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 antialiased selection:bg-sky-500/20">
+	<!-- Minimal Apple-style Page Loader -->
+	<div id="pbts-loader" class="pbts-loader" role="status" aria-live="polite" aria-label="页面加载中">
+		<div class="pbts-loader__inner">
+			<p class="pbts-loader__years">2008 — 2018</p>
+			<div class="pbts-loader__track" aria-hidden="true">
+				<span id="pbts-loader-bar" class="pbts-loader__bar"></span>
+			</div>
+		</div>
+	</div>
+
+	<div id="app" v-cloak>
+		<!-- Index-matched 3-column Header -->
+		<header
+			class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b transition-colors duration-300"
+			:class="isNavySection
+				? 'bg-[#0f2436]/85 border-white/10 text-white'
+				: 'bg-white/80 dark:bg-neutral-950/80 border-neutral-200 dark:border-neutral-800 text-neutral-900 dark:text-white'">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="grid grid-cols-3 items-center h-16">
+					<!-- Left: 返回首页 -->
+					<div class="flex items-center justify-start">
+						<a href="https://dorafx.top/"
+							class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm rounded-full transition-colors whitespace-nowrap"
+							:class="isNavySection
+								? 'bg-white/10 hover:bg-white/20 text-white'
+								: 'bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700'">
+							<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+							</svg>
+							<span>返回首页</span>
+						</a>
+					</div>
+
+					<!-- Center: 来自海边的企鹅 SVG (静态无动画) -->
+					<div class="flex items-center justify-center">
+						<a href="#top" @click.prevent="scrollToTop" class="hover:opacity-75 transition-opacity" aria-label="来自海边的企鹅">
+							<img src="img/来自海边的企鹅.svg?v=navy" alt="来自海边的企鹅"
+								class="h-6 sm:h-7 w-auto object-contain transition-[filter] duration-300"
+								:class="{ 'brightness-0 invert': isDark || isNavySection }" />
+						</a>
+					</div>
+
+					<!-- Right: 阳光 / 黑夜切换 -->
+					<div class="flex items-center justify-end">
+						<button type="button" @click="toggleTheme"
+							:aria-label="isDark ? '切换到浅色模式' : '切换到深色模式'"
+							class="p-2 rounded-full transition-colors"
+							:class="isNavySection
+								? 'bg-white/10 hover:bg-white/20 text-white'
+								: 'bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700'">
+							<svg v-if="isDark" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+									d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+							</svg>
+							<svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+									d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+		</header>
+
+		<main>
+			<!-- ===== HERO SECTION ===== -->
+			<section class="pbts-hero sea-hero" aria-label="来自海边的企鹅 2008—2018">
+				<div class="pbts-hero__media">
+					<video id="pbts-hero-video" class="sea-hero__photo" muted playsinline preload="auto"
+						poster="img/Penguin-by-the-sea.webp"
+						aria-label="海边远眺的企鹅">
+						<source src="media/Penguin-by-the-sea.mp4" type="video/mp4" />
+					</video>
+				</div>
+				<div class="pbts-hero__veil" aria-hidden="true"></div>
+
+				<div class="pbts-hero__content">
+					<p class="pbts-hero__years" aria-label="2008 — 2018">
+						<span class="pbts-odo-group" aria-hidden="true">
+							<span v-for="(reel, i) in startYearReels" :key="'s'+i" class="pbts-odo-slot">
+								<span class="pbts-odo-reel">
+									<span v-for="(d, j) in reel" :key="j">{{ d }}</span>
+								</span>
+							</span>
+						</span>
+						<span class="pbts-odo-dash" aria-hidden="true">—</span>
+						<span class="pbts-odo-group" aria-hidden="true">
+							<span v-for="(reel, i) in endYearReels" :key="'e'+i" class="pbts-odo-slot">
+								<span class="pbts-odo-reel">
+									<span v-for="(d, j) in reel" :key="j">{{ d }}</span>
+								</span>
+							</span>
+						</span>
+					</p>
+					<h1 class="sea-hero__title" aria-label="来自海边的企鹅">
+						<img src="img/来自海边的企鹅.svg?v=navy" alt="来自海边的企鹅" />
+						<span class="sea-hero__writing" data-sea-writing aria-hidden="true"></span>
+					</h1>
+				</div>
+			</section>
+
+			<!-- ===== 01. 那时候的街道 (index_v2 film rail + Apple/index.html UI) ===== -->
+			<section id="sec-01" class="bg-white dark:bg-neutral-950 py-20 md:py-28">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl" data-reveal>
+						<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white mb-6">
+							<span class="font-normal text-[#193951]/40 dark:text-sky-300/45 tabular-nums mr-2.5">01.</span>那时候的街道
+						</h2>
+						<div class="space-y-4 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
+							<p>街边的报刊亭，驶过路口的公交车，刚刚开业的商场，修剪整齐的绿化带。夏日傍晚，广场上的喷泉准时开启，沿街的店铺陆续亮起灯光。</p>
+							<p class="font-medium text-[#193951] dark:text-sky-200">那时候，散步也是一件很有意思的事情。</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="mt-10 md:mt-14" data-reveal>
+					<div class="pbts-rail" ref="railRef"
+						@scroll.passive="updateRailState"
+						@pointerdown="onRailPointerDown"
+						@pointermove="onRailPointerMove"
+						@pointerup="onRailPointerUp"
+						@pointercancel="onRailPointerUp"
+						@pointerleave="onRailPointerUp"
+						@click="onRailClick">
+						<figure v-for="(f, i) in streetFrames" :key="i" class="m-0 pbts-rail__item"
+							:class="{ 'pbts-rail__item--wide': f.wide }">
+							<div class="pbts-rail__photo border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 cursor-zoom-in"
+								@click="openRailPhoto(f.src, f.title)">
+								<img :src="f.src" :alt="f.title" loading="lazy" draggable="false" />
+							</div>
+							<figcaption class="mt-3 px-0.5">
+								<span class="text-sm font-medium text-neutral-900 dark:text-neutral-100">{{ f.title }}</span>
+							</figcaption>
+							<p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 px-0.5 leading-relaxed">{{ f.note }}</p>
+						</figure>
+					</div>
+
+					<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-end gap-2.5 mt-6">
+						<button type="button"
+							class="w-9 h-9 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-colors disabled:opacity-30 disabled:pointer-events-none"
+							:disabled="railAtStart" @click="scrollRail(-1)" aria-label="上一组照片">
+							<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+							</svg>
+						</button>
+						<button type="button"
+							class="w-9 h-9 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-700 dark:text-neutral-200 flex items-center justify-center transition-colors disabled:opacity-30 disabled:pointer-events-none"
+							:disabled="railAtEnd" @click="scrollRail(1)" aria-label="下一组照片">
+							<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+							</svg>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== 02. 窗外的四季 (from index_v2) ===== -->
+			<section id="sec-02" class="bg-neutral-50/70 dark:bg-neutral-900/40 border-t border-neutral-100 dark:border-neutral-800/60 py-20 md:py-28">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl" data-reveal>
+						<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white mb-6">
+							<span class="font-normal text-[#193951]/40 dark:text-sky-300/45 tabular-nums mr-2.5">02.</span>一年四季
+						</h2>
+						<div class="space-y-4 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
+							<p>三月融化的积雪，五月盛开的槐花，七月的蝉鸣，十月铺满人行道的落叶。</p>
+							<p class="font-medium text-[#193951] dark:text-sky-200">冬天的窗户上结着冰花，屋里的暖气很足，电视机里播放着熟悉的节目。</p>
+						</div>
+					</div>
+
+					<div class="mt-10 md:mt-14" data-reveal>
+						<div class="pbts-window">
+							<div class="pbts-window__row" :class="paneRowClass(0)">
+								<div v-for="p in seasonPanes.slice(0, 2)" :key="p.key" class="pbts-pane"
+									:class="{ 'is-active': activePaneKey === p.key }"
+									@mouseenter="activePaneKey = p.key"
+									@click="activePaneKey = p.key">
+									<img :src="p.src" :alt="p.month + ' · ' + p.label" loading="lazy" />
+									<div class="pbts-pane__label"><strong>{{ p.month }}</strong><span>{{ p.label }}</span></div>
+								</div>
+							</div>
+							<div class="pbts-window__row" :class="paneRowClass(1)">
+								<div v-for="p in seasonPanes.slice(2, 4)" :key="p.key" class="pbts-pane"
+									:class="{ 'is-active': activePaneKey === p.key }"
+									@mouseenter="activePaneKey = p.key"
+									@click="activePaneKey = p.key">
+									<img :src="p.src" :alt="p.month + ' · ' + p.label" loading="lazy" />
+									<div class="pbts-pane__label"><strong>{{ p.month }}</strong><span>{{ p.label }}</span></div>
+								</div>
+							</div>
+							<div class="pbts-window__row" :class="paneRowClass(2)">
+								<div v-for="p in seasonPanes.slice(4, 6)" :key="p.key" class="pbts-pane"
+									:class="{ 'is-active': activePaneKey === p.key }"
+									@mouseenter="activePaneKey = p.key"
+									@click="activePaneKey = p.key">
+									<img :src="p.src" :alt="p.month + ' · ' + p.label" loading="lazy" />
+									<div class="pbts-pane__label"><strong>{{ p.month }}</strong><span>{{ p.label }}</span></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== 03. 正在加载的新世界 (from index_v2) ===== -->
+			<section id="sec-03" class="bg-white dark:bg-neutral-950 border-t border-neutral-100 dark:border-neutral-800/60 py-20 md:py-28">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl" data-reveal>
+						<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white mb-6">
+							<span class="font-normal text-[#193951]/40 dark:text-sky-300/45 tabular-nums mr-2.5">03.</span>正在加载的新世界
+						</h2>
+						<div class="space-y-4 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
+							<p>那几年，流行来得很快。一首歌，一部动画，一个游戏，一夜之间就传遍了所有人。</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="pbts-pop mt-10 md:mt-14">
+					<div class="pbts-pop__row" v-for="(row, ri) in popRows" :key="ri"
+						:style="{ '--pbts-pop-card-count': row.length }"
+						:class="{ 'is-reverse': ri % 2 === 1 }">
+						<div class="pbts-pop__track">
+							<template v-for="copy in 2" :key="copy">
+								<div class="pbts-pop__card" v-for="it in row" :key="it.slug + '-' + copy">
+									<div class="pbts-pop__inner">
+										<div class="pbts-pop__face pbts-pop__face--front">
+											<img v-if="!broken[it.slug]" :src="popSrc(it)" :alt="it.title"
+												loading="lazy" decoding="async" draggable="false" @error="markBroken(it.slug)" />
+											<div v-else class="pbts-pop__fallback">{{ it.title }}</div>
+										</div>
+										<div class="pbts-pop__face pbts-pop__face--back">
+											<p class="pbts-pop__title">{{ it.title }}</p>
+										</div>
+									</div>
+								</div>
+							</template>
+						</div>
+					</div>
+				</div>
+
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl mt-10 md:mt-14" data-reveal>
+						<div class="space-y-4 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
+							<p>QQ头像闪烁着，空间里的背景音乐自动播放。下载一部电影需要等上很久，却也因此多了一份期待。</p>
+							<p class="font-medium text-[#193951] dark:text-sky-200">总有些新鲜的东西，值得花上一整个下午研究。</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== 04. 漫长的夏日 (宏观繁盛 · 高速运转的盛夏) ===== -->
+			<section id="sec-04" class="bg-neutral-50/70 dark:bg-neutral-900/40 border-t border-neutral-100 dark:border-neutral-800/60 py-20 md:py-28">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl mb-12" data-reveal>
+						<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white mb-6">
+							<span class="font-normal text-[#193951]/40 dark:text-sky-300/45 tabular-nums mr-2.5">04.</span>漫长的夏日
+						</h2>
+						<div class="space-y-4 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
+							<p>海水、沙滩、冰镇汽水、刚刚切开的西瓜。</p>
+							<p>沿着海边慢慢走，直到太阳落下，远处的灯光一盏一盏亮起来。</p>
+							<p>夏天似乎总有足够的时间。</p>
+							<p class="font-semibold text-[#193951] dark:text-sky-200">那时候以为，这样的日子永远不会结束。</p>
+						</div>
+					</div>
+
+					<figure class="m-0" data-reveal>
+						<div class="rounded-2xl md:rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800 h-[460px] sm:h-[520px] md:h-auto md:aspect-[16/9]">
+							<img src="img/Penguin in street.webp" alt="盛夏街道与远方城市灯火" class="w-full h-full object-cover" loading="lazy" />
+						</div>
+					</figure>
+				</div>
+			</section>
+
+			<!-- ===== 05. 没赶上的 (转回个人 · 青春期的遗憾与摩擦) ===== -->
+			<section id="sec-05" class="bg-white dark:bg-neutral-950 border-t border-neutral-100 dark:border-neutral-800/60 py-20 md:py-28">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl mb-12" data-reveal>
+						<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white mb-6">
+							<span class="font-normal text-[#193951]/40 dark:text-sky-300/45 tabular-nums mr-2.5">05.</span>没赶上的
+						</h2>
+						<div class="space-y-4 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
+							<p>有些东西，是被一场考试隔开的。</p>
+							<p>那些年最重要的一场考试，把很多事都推到了后面。当时以为只是晚一点，后来才发现，晚一点就是没有。</p>
+							<p>那些年，我们把最好的时间给了考试，把最坏的脾气给了最亲的人。</p>
+							<p class="font-medium text-[#193951] dark:text-sky-200">后来我们都以为，只是换了个地方继续赶路。</p>
+						</div>
+					</div>
+
+					<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+						<figure v-for="(item, idx) in missedPhotos" :key="idx" class="m-0 group" data-reveal>
+							<div class="rounded-2xl md:rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800 aspect-square">
+								<img :src="item.src" :alt="item.alt" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" loading="lazy" decoding="async" />
+							</div>
+							<figcaption class="mt-3 px-1 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 md:opacity-0 md:translate-y-1 md:group-hover:opacity-100 md:group-hover:translate-y-0 transition-all duration-300">
+								{{ item.caption }}
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== 06. 漫长的傍晚 (转为宏观 · 直面缓慢的衰落) ===== -->
+			<section id="sec-06" class="bg-gradient-to-b from-[#102639] to-[#0a1927] text-white py-20 md:py-28">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl" data-reveal>
+						<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-6">
+							<span class="font-normal text-sky-300/50 tabular-nums mr-2.5">06.</span>漫长的傍晚
+						</h2>
+						<div class="space-y-4 text-slate-300 text-base md:text-lg leading-relaxed">
+							<p class="font-medium text-white">有些变化，并不是突然发生的。</p>
+							<p>靠着过去攒下的底气，广场的灯依然亮着，海风依然准时吹来。</p>
+						</div>
+					</div>
+				</div>
+
+				<figure class="m-0 w-full my-10 md:my-14" data-reveal>
+					<div class="w-full overflow-hidden border-y border-white/10 h-[320px] sm:h-[420px] md:h-[68vh] md:min-h-[480px] md:max-h-[760px]">
+						<img src="img/s6-plaza.webp" alt="白天的海滨广场与远处的大海" class="w-full h-full object-cover object-[50%_36%]" loading="lazy" />
+					</div>
+				</figure>
+
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl space-y-4 text-slate-300 text-base md:text-lg leading-relaxed" data-reveal>
+						<p>很多年里，一切似乎还在按着惯性往前走，让人以为那个盛夏还能再多留一会儿。</p>
+						<p>直到某一天回头看，才发现街角的旧招牌换了一茬又一茬，夜晚的街道比记忆里安静了许多。没有告别，也没有声响，只是潮水退得很远，风悄悄变凉了。</p>
+					</div>
+				</div>
+			</section>
+
+			<!-- ===== 07. 海边 (转回个人 · 如今背井离乡) ===== -->
+			<section id="sec-07" class="bg-white dark:bg-neutral-950 py-28 md:py-40">
+				<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<div class="max-w-2xl" data-reveal>
+						<h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white mb-6">
+							<span class="font-normal text-[#193951]/40 dark:text-sky-300/45 tabular-nums mr-2.5">07.</span>海边
+						</h2>
+						<div class="space-y-5 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
+							<p class="font-medium text-[#193951] dark:text-sky-200">后来，这只来自海边的企鹅背井离乡，走去了更远的地方。</p>
+							<p>离开那片熟悉的海岸之后，海风依然吹过那里的街道、窗台，也吹过一年又一年的夏天。潮起潮落之后，那段明亮而热烈的周期，终究留在了身后。</p>
+							<p>我将这些零零散散的记忆收集起来，放在这里。</p>
+						</div>
+					</div>
+
+					<div class="mt-14 md:mt-20 pt-10 md:pt-12 border-t border-neutral-200/80 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8" data-reveal>
+						<div>
+							<p class="text-2xl md:text-3xl font-semibold tracking-[0.2em] tabular-nums text-[#193951] dark:text-sky-200 m-0">2008—2018</p>
+							<p class="text-sm sm:text-base text-neutral-500 dark:text-neutral-400 leading-relaxed mt-2.5 mb-0">
+								谨以此页，纪念那十年平凡、漫长，且再也回不去的盛夏。
+							</p>
+						</div>
+
+						<div class="flex flex-wrap items-center gap-3 shrink-0">
+							<button type="button" @click="scrollToTop"
+								class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full border border-[#193951]/20 dark:border-white/15 text-[#193951] dark:text-neutral-200 hover:bg-[#193951]/5 dark:hover:bg-white/[0.06] transition-colors">
+								<span>回到海边 ↑</span>
+							</button>
+							<a href="https://dorafx.top/"
+								class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium rounded-full bg-[#193951] text-white dark:bg-sky-200 dark:text-neutral-900 hover:opacity-90 transition-opacity">
+								<span>返回主站 →</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Common Site Footer -->
+		<footer class="bg-neutral-100 dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+				<div class="grid md:grid-cols-6 gap-8 md:mb-8">
+					<div class="md:col-span-3">
+						<div class="flex items-center justify-center md:justify-start gap-2 font-semibold text-lg mb-4">
+							<img src="img/logo.webp" alt="企鹅企企 Logo" class="w-8 h-8 rounded-lg object-contain" />
+							<span>企鹅企企</span>
+						</div>
+						<p class="text-neutral-600 dark:text-neutral-400 text-sm max-w-md hidden md:block">
+							一只来自海边的企鹅，喜欢记录生活。
+						</p>
+					</div>
+					<div class="hidden md:block md:col-span-2">
+						<h4 class="font-semibold mb-4">快速链接</h4>
+						<ul class="gap-2 text-sm grid grid-cols-2">
+							<li><a href="https://dorafx.top/" class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">首页</a></li>
+							<li><a href="https://dorafx.top/apps" class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">应用</a></li>
+							<li><a href="https://dorafx.top/ip" class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">IP</a></li>
+							<li><a href="https://dorafx.top/articles" class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">文章</a></li>
+							<li><a href="https://dorafx.top/media" class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">影像</a></li>
+						</ul>
+					</div>
+					<div class="hidden md:block md:col-span-1">
+						<h4 class="font-semibold mb-4">联系方式</h4>
+						<ul class="space-y-2 text-sm">
+							<li><a href="https://dorafx.top/about" class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">关于</a></li>
+							<li><a href="https://dorafx.top/contact" class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">联系</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="pt-8 md:border-t border-neutral-200 dark:border-neutral-800">
+					<div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs md:text-sm text-neutral-500">
+						<p>© {{ currentYear }} 企鹅企企. All rights reserved.</p>
+						<div class="flex flex-col md:flex-row items-center gap-4 text-xs md:text-sm">
+							<a href="https://beian.miit.gov.cn/"
+								class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">
+								<span>京ICP备2023030112号</span>
+							</a>
+							<a href="https://beian.mps.gov.cn/#/query/webSearch?code=11010502053879"
+								class="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors">
+								<div class="flex items-center gap-1">
+									<img src="img/gongan.png" alt="" class="w-4 h-4" />
+									<span>京公网安备11010502053879号</span>
+								</div>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</footer>
+
+		<!-- Minimal Image Lightbox -->
+		<transition name="pbts-fade">
+			<div v-if="lightbox.open" class="pbts-lightbox" role="dialog" aria-modal="true" @click.self="closeLightbox">
+				<button type="button" @click="closeLightbox" aria-label="关闭大图"
+					class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+					</svg>
+				</button>
+				<img :src="lightbox.src" :alt="lightbox.caption" class="pbts-lightbox__img" />
+				<div class="mt-4 flex items-center gap-3 text-sm text-white/80">
+					<span>{{ lightbox.caption }}</span>
+					<span v-if="lightbox.year" class="text-xs font-mono text-white/50">{{ lightbox.year }}</span>
+				</div>
+			</div>
+		</transition>
+	</div>
+</body>
+</html>

@@ -305,14 +305,39 @@
 				}
 
 				/* ---------- Section 03: photo-wall marquee (from index_v2) ---------- */
-				const shuffledPopItems = [...popItems];
-				for (let i = shuffledPopItems.length - 1; i > 0; i--) {
-					const j = Math.floor(Math.random() * (i + 1));
-					[shuffledPopItems[i], shuffledPopItems[j]] = [shuffledPopItems[j], shuffledPopItems[i]];
+				const MOBILE_POP_PER_ROW = 18;
+				const MOBILE_BRIDGE_COUNT = 6;
+				const mobilePopQuery = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+				const isMobilePop = ref(mobilePopQuery ? mobilePopQuery.matches : false);
+
+				function shuffleList(list) {
+					const arr = [...list];
+					for (let i = arr.length - 1; i > 0; i--) {
+						const j = Math.floor(Math.random() * (i + 1));
+						[arr[i], arr[j]] = [arr[j], arr[i]];
+					}
+					return arr;
 				}
-				const popRowSize = Math.ceil(shuffledPopItems.length / 3);
-				const popRows = [0, 1, 2].map((i) => shuffledPopItems.slice(i * popRowSize, (i + 1) * popRowSize));
+
+				function buildPopRows(mobile) {
+					const shuffled = shuffleList(popItems);
+					if (mobile) {
+						return [0, 1, 2].map((i) =>
+							shuffled.slice(i * MOBILE_POP_PER_ROW, (i + 1) * MOBILE_POP_PER_ROW)
+						);
+					}
+					const rowSize = Math.ceil(shuffled.length / 3);
+					return [0, 1, 2].map((i) => shuffled.slice(i * rowSize, (i + 1) * rowSize));
+				}
+
+				const popRows = ref(buildPopRows(isMobilePop.value));
+				const popLoaded = ref({});
 				const broken = ref({});
+				let popPreloadStarted = false;
+				const popQueue = [];
+				const popInFlight = new Set();
+				let popActiveWorkers = 0;
+				const POP_CONCURRENCY = 6;
 
 				function markBroken(slug) {
 					broken.value = { ...broken.value, [slug]: true };
@@ -320,6 +345,103 @@
 
 				function popSrc(item) {
 					return 'img/pop/' + item.slug + '.webp';
+				}
+
+				function pumpPopQueue() {
+					while (popActiveWorkers < POP_CONCURRENCY && popQueue.length > 0) {
+						const item = popQueue.shift();
+						if (!item || popLoaded.value[item.slug] || broken.value[item.slug] || popInFlight.has(item.slug)) {
+							continue;
+						}
+						popInFlight.add(item.slug);
+						popActiveWorkers++;
+						loadPopImage(item, 0);
+					}
+				}
+
+				function loadPopImage(item, attempt) {
+					const img = new Image();
+					img.decoding = 'async';
+					const finish = (ok) => {
+						if (!ok && attempt < 1) {
+							setTimeout(() => loadPopImage(item, attempt + 1), 350);
+							return;
+						}
+						popInFlight.delete(item.slug);
+						popActiveWorkers--;
+						if (ok) {
+							popLoaded.value = { ...popLoaded.value, [item.slug]: true };
+						} else {
+							markBroken(item.slug);
+						}
+						pumpPopQueue();
+					};
+					img.onload = () => finish(true);
+					img.onerror = () => finish(false);
+					img.src = popSrc(item);
+				}
+
+				function enqueuePopItems(items) {
+					for (const item of items) {
+						if (!item || popLoaded.value[item.slug] || broken.value[item.slug] || popInFlight.has(item.slug)) {
+							continue;
+						}
+						if (!popQueue.some((q) => q.slug === item.slug)) {
+							popQueue.push(item);
+						}
+					}
+					if (popPreloadStarted) {
+						pumpPopQueue();
+					}
+				}
+
+				function enqueueInterleavedRows(rows) {
+					const maxLen = Math.max(...rows.map((r) => r.length));
+					const ordered = [];
+					for (let c = 0; c < maxLen; c++) {
+						for (let r = 0; r < rows.length; r++) {
+							if (rows[r][c]) ordered.push(rows[r][c]);
+						}
+					}
+					enqueuePopItems(ordered);
+				}
+
+				function startPopPreload() {
+					if (popPreloadStarted) return;
+					popPreloadStarted = true;
+					enqueueInterleavedRows(popRows.value);
+					pumpPopQueue();
+				}
+
+				function onPopRowIteration(rowIndex) {
+					if (!isMobilePop.value) return;
+					const currentRow = popRows.value[rowIndex];
+					if (!currentRow || currentRow.length <= MOBILE_BRIDGE_COUNT) return;
+
+					const bridge = currentRow.slice(0, MOBILE_BRIDGE_COUNT);
+					const usedSlugs = new Set();
+					popRows.value.forEach((row) => row.forEach((it) => usedSlugs.add(it.slug)));
+
+					const need = MOBILE_POP_PER_ROW - MOBILE_BRIDGE_COUNT;
+					let candidates = shuffleList(popItems.filter((it) => !usedSlugs.has(it.slug)));
+					if (candidates.length < need) {
+						const bridgeSlugs = new Set(bridge.map((it) => it.slug));
+						candidates = shuffleList(popItems.filter((it) => !bridgeSlugs.has(it.slug)));
+					}
+					const nextTail = candidates.slice(0, need);
+					popRows.value = popRows.value.map((row, idx) =>
+						idx === rowIndex ? [...bridge, ...nextTail] : row
+					);
+					enqueuePopItems(nextTail);
+				}
+
+				function onMobilePopChange(e) {
+					if (isMobilePop.value === e.matches) return;
+					isMobilePop.value = e.matches;
+					popRows.value = buildPopRows(e.matches);
+					if (popPreloadStarted) {
+						enqueueInterleavedRows(popRows.value);
+					}
 				}
 
 				function openLightbox(src, caption, year) {
@@ -519,6 +641,19 @@
 							{ rootMargin: '200px 0px' }
 						);
 						popObserver.observe(popEl);
+
+						const popPreloadObserver = new IntersectionObserver(
+							(entries) => {
+								if (entries[0].isIntersecting) {
+									startPopPreload();
+									popPreloadObserver.disconnect();
+								}
+							},
+							{ rootMargin: '1200px 0px' }
+						);
+						popPreloadObserver.observe(popEl);
+					} else {
+						startPopPreload();
 					}
 				}
 
@@ -624,6 +759,7 @@
 					applyTheme(stored ? stored === 'dark' : prefersDark);
 					window.addEventListener('keydown', onKeydown);
 					window.addEventListener('resize', updateRailState);
+					mobilePopQuery?.addEventListener?.('change', onMobilePopChange);
 					requestAnimationFrame(() => {
 						updateRailState();
 						waitForEntryAssets().then(runPageEnterTransition);
@@ -633,6 +769,7 @@
 				onUnmounted(() => {
 					window.removeEventListener('keydown', onKeydown);
 					window.removeEventListener('resize', updateRailState);
+					mobilePopQuery?.removeEventListener?.('change', onMobilePopChange);
 					triggers.forEach((t) => t.kill());
 				});
 
@@ -644,9 +781,12 @@
 					startYearReels,
 					endYearReels,
 					popRows,
+					popLoaded,
+					isMobilePop,
 					broken,
 					markBroken,
 					popSrc,
+					onPopRowIteration,
 					missedPhotos,
 					lightbox,
 					streetFrames,

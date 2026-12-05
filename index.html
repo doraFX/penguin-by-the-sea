@@ -273,16 +273,16 @@
 					<div class="pbts-pop__row" v-for="(row, ri) in popRows" :key="ri"
 						:style="{ '--pbts-pop-card-count': row.length }"
 						:class="{ 'is-reverse': ri % 2 === 1 }">
-						<div class="pbts-pop__track">
+						<div class="pbts-pop__track" @animationiteration="onPopRowIteration(ri)">
 							<template v-for="copy in 2" :key="copy">
 								<div class="pbts-pop__card" v-for="it in row" :key="it.slug + '-' + copy">
 									<div class="pbts-pop__inner">
 										<div class="pbts-pop__face pbts-pop__face--front">
-											<img v-if="!broken[it.slug]" :src="popSrc(it)" :alt="it.title"
-												loading="lazy" decoding="async" draggable="false" @error="markBroken(it.slug)" />
-											<div v-else class="pbts-pop__fallback">{{ it.title }}</div>
+											<img v-if="popLoaded[it.slug] && !broken[it.slug]" :src="popSrc(it)" :alt="it.title"
+												decoding="async" draggable="false" @error="markBroken(it.slug)" />
+											<div v-else-if="broken[it.slug]" class="pbts-pop__fallback">{{ it.title }}</div>
 										</div>
-										<div class="pbts-pop__face pbts-pop__face--back">
+										<div v-if="!isMobilePop" class="pbts-pop__face pbts-pop__face--back">
 											<p class="pbts-pop__title">{{ it.title }}</p>
 										</div>
 									</div>

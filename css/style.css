@@ -420,6 +420,12 @@ html.dark .pbts-pop__face {
 	height: 100%;
 	object-fit: cover;
 	display: block;
+	animation: pbts-pop-fade 0.35s ease;
+}
+
+@keyframes pbts-pop-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
 
 .pbts-pop__face--front::after {
@@ -469,6 +475,26 @@ html.dark .pbts-pop__face--back {
 
 html.dark .pbts-pop__title {
 	color: #f5f5f5;
+}
+
+@media (hover: none), (max-width: 767px) {
+	.pbts-pop__card {
+		perspective: none;
+	}
+	.pbts-pop__inner {
+		transform-style: flat;
+		transition: none;
+	}
+	.pbts-pop__card:hover .pbts-pop__inner {
+		transform: none;
+	}
+	.pbts-pop__face {
+		backface-visibility: visible;
+		-webkit-backface-visibility: visible;
+	}
+	.pbts-pop__face--back {
+		display: none;
+	}
 }
 
 /* ===== Lightbox ===== */

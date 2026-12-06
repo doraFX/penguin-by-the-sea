@@ -54,9 +54,9 @@
 				wide: false,
 			},
 			{
-				src: 'img/s1-fountain.webp',
-				title: '广场上的喷泉',
-				note: '傍晚准时开启，围坐的人慢慢多起来。',
+				src: 'img/s1-column.webp',
+				title: '海滨广场的白石柱',
+				note: '立在海边广场中央的高柱，抬头就能看见。',
 				wide: true,
 			},
 			{
@@ -100,8 +100,8 @@
 			},
 			{
 				key: 'sep',
-				month: '9月',
-				label: '秋高气爽 · 硕果累累',
+				month: '10月',
+				label: '藤间硕果',
 				src: 'img/s2-october.webp',
 			},
 			{
@@ -120,7 +120,7 @@
 
 		const popItems = [
 			{ slug: 'qq-zone', title: 'QQ空间' },
-			{ slug: 'smartisan', title: '锤子科技 Smartisan' },
+			{ slug: 'smartisan', title: 'Smartisan' },
 			{ slug: 'luo-yonghao', title: '罗永浩' },
 			{ slug: 'flyme', title: 'Flyme' },
 			{ slug: 'green-tongue', title: '绿舌头雪糕' },
@@ -171,7 +171,7 @@
 			{ slug: 'jurassic-world', title: '侏罗纪世界' },
 			{ slug: '2012-movie', title: '2012' },
 			{ slug: 'the-day-after-tomorrow', title: '后天' },
-			{ slug: 'stand-by-me-doraemon', title: '哆啦A梦伴我同行' },
+			{ slug: 'stand-by-me-doraemon', title: '哆啦A梦' },
 			{ slug: 'gold-miner', title: '黄金矿工' },
 			{ slug: 'contra', title: '魂斗罗' },
 			{ slug: 'mole-manor', title: '摩尔庄园' },

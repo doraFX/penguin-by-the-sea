@@ -385,6 +385,8 @@ html.dark .pbts-window {
 	width: clamp(112px, 11.5vw, 168px);
 	aspect-ratio: 1 / 1;
 	perspective: 900px;
+	user-select: none;
+	-webkit-user-select: none;
 }
 
 .pbts-pop__inner {

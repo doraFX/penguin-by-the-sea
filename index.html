@@ -387,9 +387,34 @@
 						<div class="space-y-5 text-neutral-600 dark:text-neutral-400 text-base md:text-lg leading-relaxed">
 							<p class="font-medium text-[#193951] dark:text-sky-200">后来，这只来自海边的企鹅背井离乡，走去了更远的地方。</p>
 							<p>离开那片海岸的时候回头看了一眼，海风依然吹过那里的街道和窗台，只是有些曾经以为不会动摇的地标，比我们更早一步从海边消失了。</p>
-							<p>我将这些零零散散的记忆收集起来，放在这里。</p>
 						</div>
 					</div>
+
+					<figure class="m-0 mt-10 md:mt-14" data-reveal>
+						<div class="relative rounded-2xl md:rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 aspect-[4/3] md:aspect-[239/100]">
+							<video id="pbts-leave-video"
+								class="w-full h-full object-cover object-center transition-opacity duration-300 ease-in-out"
+								:class="{ 'opacity-0': leaveVideoFading }"
+								muted playsinline preload="metadata"
+								@ended="onLeaveVideoEnded"
+								aria-label="离开海边走向远方的小企鹅">
+								<source src="media/leave-home.mp4" type="video/mp4" />
+							</video>
+							<div class="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+								<transition name="pbts-replay-pop">
+									<button v-if="leaveVideoEnded" type="button" @click="replayLeaveVideo" aria-label="重新播放" title="重新播放"
+										class="pbts-replay-btn pointer-events-auto w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/45 hover:bg-black/60 active:scale-95 text-white/95 hover:text-white backdrop-blur-md border border-white/20 shadow-lg flex items-center justify-center">
+										<svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"
+												d="M4 12a8 8 0 1 0 2.34-5.66L4 8.5" />
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"
+												d="M4 4.5v4h4" />
+										</svg>
+									</button>
+								</transition>
+							</div>
+						</div>
+					</figure>
 
 					<div class="mt-14 md:mt-20 pt-10 md:pt-12 border-t border-neutral-200/80 dark:border-neutral-800 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8" data-reveal>
 						<div>

@@ -482,8 +482,40 @@
 					applyTheme(!isDark.value);
 				}
 
+				const leaveVideoEnded = ref(false);
+				const leaveVideoFading = ref(false);
+				let leaveVideoReplaying = false;
+
 				function scrollToTop() {
 					window.scrollTo({ top: 0, behavior: 'smooth' });
+				}
+
+				function onLeaveVideoEnded() {
+					leaveVideoEnded.value = true;
+				}
+
+				function replayLeaveVideo() {
+					const leaveVideo = document.getElementById('pbts-leave-video');
+					if (!leaveVideo || leaveVideoReplaying) return;
+					leaveVideoReplaying = true;
+					leaveVideoEnded.value = false;
+					leaveVideoFading.value = true;
+
+					setTimeout(() => {
+						let revealed = false;
+						const reveal = () => {
+							if (revealed) return;
+							revealed = true;
+							leaveVideoFading.value = false;
+							leaveVideoReplaying = false;
+						};
+						leaveVideo.addEventListener('seeked', reveal, { once: true });
+						leaveVideo.muted = true;
+						leaveVideo.currentTime = 0;
+						const p = leaveVideo.play();
+						if (p && typeof p.catch === 'function') p.catch(() => {});
+						setTimeout(reveal, 180);
+					}, 300);
 				}
 
 				let triggers = [];
@@ -655,6 +687,24 @@
 					} else {
 						startPopPreload();
 					}
+
+					const leaveVideo = document.getElementById('pbts-leave-video');
+					if (leaveVideo && 'IntersectionObserver' in window) {
+						let leavePlayed = false;
+						const leaveObserver = new IntersectionObserver(
+							(entries) => {
+								if (entries[0].isIntersecting && !leavePlayed) {
+									leavePlayed = true;
+									leaveVideo.muted = true;
+									const p = leaveVideo.play();
+									if (p && typeof p.catch === 'function') p.catch(() => {});
+									leaveObserver.disconnect();
+								}
+							},
+							{ threshold: 0.25 }
+						);
+						leaveObserver.observe(leaveVideo);
+					}
 				}
 
 				function waitForEntryAssets() {
@@ -809,6 +859,10 @@
 					closeLightbox,
 					toggleTheme,
 					scrollToTop,
+					leaveVideoEnded,
+					leaveVideoFading,
+					onLeaveVideoEnded,
+					replayLeaveVideo,
 				};
 			},
 		});
